@@ -40,6 +40,21 @@ button:active{transform:scale(.97)}
 .heart{position:fixed;z-index:8;bottom:-30px;left:var(--x);font-size:var(--s);opacity:0;animation:rise var(--d) linear forwards;pointer-events:none}
 @keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.85}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
 .edit{display:block;margin:20px auto 0;background:transparent;border-color:#c4a4d755;box-shadow:none;color:#cfc1df;padding:10px 16px;font-size:12px}
+
+.intro{font:13px/1.55 system-ui,sans-serif;color:#cdbedb;margin:-5px 0 18px}
+.progress{display:flex;justify-content:space-between;align-items:center;font:11px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c8b3e4;margin-bottom:10px}
+#progressHeart{font-size:20px;color:#ff9bd1}
+.reason-card{min-height:190px;padding:24px 18px;border:1px solid #e8b6e877;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#6a477b66,transparent 70%),linear-gradient(145deg,#302541,#1b1b35);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:inset 0 0 30px #e2a0d00d;animation:cardIn .45s ease both}
+.reason-number{font:11px system-ui,sans-serif;letter-spacing:.25em;color:#d9a9dc;margin-bottom:15px}
+.reason-text{font-size:20px;line-height:1.55;color:#fff0fa}
+.tiny-stars{margin-top:20px;color:#e8a6d9;letter-spacing:.18em}
+.reason-actions{display:flex;gap:10px;margin-top:16px}
+.reason-actions button{flex:1;padding:12px 12px;font-size:12px}
+.reason-actions .secondary{background:#ffffff0b;box-shadow:none;border-color:#c4a4d755;color:#d8cce4}
+.reason-actions button:disabled{opacity:.35;cursor:default}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.paper{max-height:88svh;overflow:auto}
+.paper h2{font-size:25px;line-height:1.2}
 </style>
 </head>
 <body>
@@ -47,7 +62,7 @@ button:active{transform:scale(.97)}
 <main class="wrap">
   <div class="kicker">маленькое послание для тебя</div>
   <h1>Под ночным небом</h1>
-  <p class="sub">Иногда самые тёплые слова хочется оставить среди звёзд.</p>
+  <p class="sub">101 маленькая причина улыбнуться под звёздами.</p>
   <div class="scene" aria-hidden="true">
     <div class="moon"></div>
     <span class="flower f1">🌷</span><span class="flower f2">🌸</span>
@@ -61,15 +76,19 @@ button:active{transform:scale(.97)}
   <article class="paper">
     <button class="close" id="close" aria-label="Закрыть">×</button>
     <div style="font-size:25px;margin-bottom:10px">🌙 ✨ 🌷</div>
-    <h2 id="letterTitle">Для тебя</h2>
-    <div class="message" id="message">Пусть даже в самые тихие ночи ты помнишь:
-ты — чьё-то любимое чудо.
-
-Желаю тебе спокойствия в мыслях,
-тепла внутри и побольше поводов улыбаться.
-Пусть каждый новый день будет к тебе добр.</div>
-    <div class="signature">Обнимаю мысленно ♡</div>
-    <button class="edit" id="edit">Изменить текст письма</button>
+    <h2 id="letterTitle">101 причина, почему я люблю своего лисёнка 🦊❤️</h2>
+    <p class="intro">Каждая карточка — ещё одна маленькая причина. Листай не спеша ♡</p>
+    <div class="progress"><span id="reasonCount">Причина 1 из 101</span><span id="progressHeart">♡</span></div>
+    <article class="reason-card" aria-live="polite">
+      <div class="reason-number" id="reasonNumber">01</div>
+      <div class="reason-text" id="reasonText"></div>
+      <div class="tiny-stars">✦　♡　✦</div>
+    </article>
+    <div class="reason-actions">
+      <button id="prevReason" class="secondary" disabled>← Назад</button>
+      <button id="nextReason">Следующая ♡</button>
+    </div>
+    <div class="signature">И это только 101 из бесконечности. ❤️</div>
   </article>
 </section>
 <script>
@@ -78,7 +97,25 @@ document.getElementById('open').addEventListener('click',()=>{letter.classList.a
 document.getElementById('close').addEventListener('click',()=>letter.classList.remove('show'));
 letter.addEventListener('click',e=>{if(e.target===letter)letter.classList.remove('show')});
 function burst(){for(let i=0;i<18;i++){const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✧','🌸'][Math.floor(Math.random()*4)];h.style.setProperty('--x',Math.random()*100+'vw');h.style.setProperty('--s',(12+Math.random()*20)+'px');h.style.setProperty('--d',(4+Math.random()*4)+'s');document.body.appendChild(h);setTimeout(()=>h.remove(),8500)}}
-document.getElementById('edit').addEventListener('click',()=>{const current=document.getElementById('message').textContent;const next=prompt('Напиши своё послание:',current);if(next!==null)document.getElementById('message').textContent=next;});
+const reasons = ["Потому что мой лисёнок самый красивый.", "Потому что у него невероятная улыбка.", "Потому что я обожаю его смех.", "Потому что его голос делает меня счастливее.", "Потому что он особенный для меня.", "Потому что я скучаю по нему каждую минуту.", "Потому что его сообщения заставляют меня улыбаться.", "Потому что он мой маленький лучик счастья.", "Потому что рядом с ним я могу быть собой.", "Потому что у него замечательный характер.", "Потому что он невероятно милый.", "Потому что я люблю смотреть ему в глаза.", "Потому что мне хочется обнимать его бесконечно.", "Потому что он вдохновляет меня.", "Потому что он умеет рассмешить меня.", "Потому что я люблю слушать его голос.", "Потому что он заботится обо мне.", "Потому что я хочу заботиться о нём.", "Потому что он мой любимый лисёнок.", "Потому что его счастье для меня очень важно.", "Потому что он делает обычные дни особенными.", "Потому что он невероятно нежный.", "Потому что он умеет удивлять меня.", "Потому что я люблю его маленькие привычки.", "Потому что мне нравится проводить с ним время.", "Потому что от него у меня бабочки в животе.", "Потому что мне хочется его целовать.", "Потому что он самый сладкий.", "Потому что он прекрасен в любом виде.", "Потому что я постоянно думаю о нём.", "Потому что он всегда в моих мыслях.", "Потому что мне хочется слышать его голос.", "Потому что он умеет поддержать меня.", "Потому что с ним хочется строить планы.", "Потому что он вызывает улыбку без причины.", "Потому что я люблю его фотографии.", "Потому что он стал мне родным.", "Потому что у него замечательное чувство юмора.", "Потому что с ним можно дурачиться.", "Потому что с ним можно говорить серьёзно.", "Потому что я принимаю его со всеми недостатками.", "Потому что он доверяет мне.", "Потому что я хочу быть его опорой.", "Потому что он делает мою жизнь ярче.", "Потому что мне нравится, когда он смущается.", "Потому что я обожаю его объятия.", "Потому что рядом с ним я чувствую себя любимым.", "Потому что я хочу просыпаться рядом с ним.", "Потому что я хочу засыпать рядом с ним.", "Потому что он моё любимое уведомление.", "Потому что мне нравится слушать его истории.", "Потому что он умеет быть непосредственным.", "Потому что я люблю его даже вредным.", "Потому что он невероятно притягательный.", "Потому что мне хочется радовать его подарками.", "Потому что я люблю видеть его счастливые глазки.", "Потому что он заслуживает всего самого лучшего.", "Потому что он искренний.", "Потому что с ним я могу говорить обо всём.", "Потому что он мой любимый человек.", "Потому что я люблю его выражения и словечки.", "Потому что рядом с ним я становлюсь романтичнее.", "Потому что мне нравится держать его за руку.", "Потому что я хочу путешествовать с ним.", "Потому что он превращает мелочи в воспоминания.", "Потому что мне нравится его смех.", "Потому что я хочу оберегать его.", "Потому что с ним расстояние не кажется таким страшным.", "Потому что я люблю каждую деталь его внешности.", "Потому что он прекрасен даже сонный.", "Потому что я хочу вместе с ним дурачиться.", "Потому что он умеет поднять мне настроение.", "Потому что он очень ласковый.", "Потому что я хочу узнавать его всё больше.", "Потому что он вдохновляет меня становиться лучше.", "Потому что мне нравится его манера говорить.", "Потому что я люблю его неожиданные сообщения.", "Потому что он согревает моё сердце.", "Потому что я хочу разделять с ним радостные моменты.", "Потому что я хочу поддерживать его в трудные дни.", "Потому что он самый желанный.", "Потому что мне нравится его нежный взгляд.", "Потому что я люблю его комплименты.", "Потому что он умеет заставить меня краснеть.", "Потому что мне нравится просто быть рядом с ним.", "Потому что я хочу дарить ему подарки.", "Потому что он достоин самой искренней любви.", "Потому что я люблю его маленькие капризы.", "Потому что он делает меня счастливее.", "Потому что мне нравится говорить ему, как сильно я его люблю.", "Потому что он моя самая приятная мысль.", "Потому что я хочу создавать с ним общие воспоминания.", "Потому что он невероятно дорог мне.", "Потому что он неповторимый.", "Потому что я хочу быть причиной его улыбки.", "Потому что он занимает особенное место в моём сердце.", "Потому что я выбираю его каждый день.", "Потому что мне хочется провести с ним ещё тысячу счастливых дней.", "Потому что он именно тот, кого я люблю.", "Потому что никакие слова не смогут описать все мои чувства к нему.", "Потому что он мой лисёнок, и я люблю его просто за то, что он есть. ❤️"];
+let reasonIndex = 0;
+const reasonText = document.getElementById('reasonText');
+const reasonNumber = document.getElementById('reasonNumber');
+const reasonCount = document.getElementById('reasonCount');
+const prevReason = document.getElementById('prevReason');
+const nextReason = document.getElementById('nextReason');
+function renderReason(){
+  reasonNumber.textContent = String(reasonIndex + 1).padStart(2, '0');
+  reasonText.textContent = reasons[reasonIndex];
+  reasonCount.textContent = `Причина ${reasonIndex + 1} из ${reasons.length}`;
+  prevReason.disabled = reasonIndex === 0;
+  nextReason.textContent = reasonIndex === reasons.length - 1 ? 'Прочитать снова ♡' : 'Следующая ♡';
+  const card = document.querySelector('.reason-card');
+  card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+}
+prevReason.addEventListener('click',()=>{if(reasonIndex>0){reasonIndex--;renderReason();}});
+nextReason.addEventListener('click',()=>{reasonIndex = reasonIndex === reasons.length - 1 ? 0 : reasonIndex + 1;renderReason();});
+renderReason();
 </script>
 </body>
 </html>
